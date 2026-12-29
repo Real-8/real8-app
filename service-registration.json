@@ -1,0 +1,46 @@
+{
+  "vertical": "real8",
+  "services": [],
+  "apps": [
+    {
+      "slug": "app",
+      "web_dir": "build/web",
+      "listing": {
+        "app_name": "Real8",
+        "app_slug": "real8-app",
+        "description": "Real8 product app - search listings across registered boards, appraise a property, review floorplans and places, and manage the personal workspace, all through the Sentin8 BFF proxy.",
+        "supports_dcr": true,
+        "visibility": "public",
+        "status": "published",
+        "oauth_defaults": {
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "response_types": [
+            "code"
+          ],
+          "token_endpoint_auth_method": "none",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "real8:accounts:persons:read",
+            "real8:accounts:persons:write",
+            "real8:accounts:workspace:read",
+            "real8:accounts:workspace:write",
+            "real8:mls:boards:read",
+            "real8:listings:listings:read",
+            "real8:listings:agents:read",
+            "real8:valuation:appraisals:read",
+            "real8:valuation:appraisals:write",
+            "real8:floorplan:designs:read",
+            "real8:floorplan:designs:write",
+            "real8:geo:places:read"
+          ],
+          "consent_required": false
+        }
+      }
+    }
+  ]
+}
