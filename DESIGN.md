@@ -62,6 +62,15 @@ subdomain, carry the CSRF token and correlation id and target
 through `JsonList`. A failure shows the service message rather than a blank
 panel.
 
+**One shell, one route.** The shell reads `location.hash` and listens to
+`hashchange`; every hash route is rendered by the shell itself. The `MaterialApp`
+carries an `onGenerateRoute` that renders `_home()` and keeps the route
+`settings`, so a browser route change (deep link, back/forward, address-bar edit)
+never pushes a second page and Flutter never asks for a missing route handler
+(the Flutter 3.50 Router would null-check a missing handler and throw). A route
+with no name makes Flutter report `/` back to the engine and reset the address
+bar, which is why the settings ride the route.
+
 ## 3. Data Model
 
 The app holds no persistent data. Its in-memory state is:

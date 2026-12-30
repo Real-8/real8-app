@@ -79,6 +79,17 @@ class _Real8AppState extends State<Real8App> {
               ? sentin8ThemeForContext(runtime)
               : sentin8Theme()),
       debugShowCheckedModeBanner: false,
+      // Every hash route is rendered by the shell itself: it reads
+      // `location.hash` and listens to `hashchange`, so a browser route
+      // change (deep link, back/forward, an address-bar edit) must not
+      // push a second page. Without a handler Flutter 3.50's Router
+      // asks onGenerateRoute/onUnknownRoute for the pushed name, gets
+      // null, and throws "Null check operator used on a null value".
+      // The settings must ride the route: a route with no name makes
+      // Flutter report "/" back to the engine, which resets the address
+      // bar and drops the hash the user navigated to.
+      onGenerateRoute: (settings) =>
+          MaterialPageRoute<void>(settings: settings, builder: (_) => _home()),
       home: _home(),
     );
   }
